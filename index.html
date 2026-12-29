@@ -2,44 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Prevent search engines from indexing this unofficial concept sample -->
   <meta name="robots" content="noindex">
   <title>Comfort PG Hostel — Concept Sample (Near ADYPU, Lohgaon)</title>
+  <script>document.documentElement.classList.add("has-js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS (Edit colors, fonts, and spacing here)
+       1. DESIGN TOKENS (2 main colours + 1 accent)
+       Edit colours, font stacks, or layout spacing here.
        ========================================================================== */
     :root {
-      /* Warm, homely palette */
-      --bg: #F9F7F2;              /* Warm off-white background */
-      --surface: #FFFFFF;         /* Clean card background */
-      --surface-alt: #F2EFE6;     /* Soft oatmeal tint for alternating sections */
-      --green: #1B4332;           /* Deep forest green (main brand color) */
-      --green-mid: #2D6A4F;       /* Medium green for subtle accents */
-      --green-soft: #E8F0EB;      /* Light sage green for tags & highlights */
-      --orange: #F28F46;          /* Soft warm orange for action buttons */
-      --orange-hover: #E67E32;    /* Slightly deeper orange on hover */
-      --orange-text: #16261C;     /* High-contrast dark ink on orange buttons */
-      --amber-soft: #FDF0E6;      /* Soft warm pill background for "sample" tags */
-      --amber-text: #7A340C;      /* Readable rust-brown text on sample tags */
-      --text: #1E2420;            /* Main body text */
-      --text-muted: #4F5B53;      /* Secondary readable text */
-      --border: #DED9CC;          /* Warm hairline border */
-      --error: #B42318;           /* Clear red for form validation errors */
-      --error-bg: #FEF3F2;
+      --paper: #F5F0E4;          /* Main 1: Warm noticeboard paper */
+      --ink: #143325;            /* Main 2: Deep green noticeboard ink */
+      --accent: #B84214;         /* Accent: Terracotta rubber-stamp red-orange */
+      --on-accent: #FFFFFF;      /* High-contrast text on accent buttons */
+      --ink-tint: #EAE3D3;       /* Subtle paper tint derived from main palette */
+      --rule: rgba(20, 51, 37, 0.25);
+      --rule-strong: #143325;
 
-      /* Typography & spacing */
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --radius-card: 16px;
-      --radius-btn: 12px;
-      --shadow-card: 0 2px 12px rgba(27, 67, 50, 0.06);
-      --container-max: 1040px;
-      --space-section: 56px;
+      --font-head: 'Zilla Slab', 'Rockwell', Georgia, serif;
+      --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --container-max: 1120px;
     }
 
     /* ==========================================================================
-       2. BASE RESET & ACCESSIBILITY HELPERS
+       2. BASE STYLES, ACCESSIBILITY & FOCUS RINGS
        ========================================================================== */
     *,
     *::before,
@@ -48,49 +39,84 @@
     }
 
     html {
-      scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
     }
 
     body {
       margin: 0;
-      font-family: var(--font-sans);
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
       font-size: 16px;
-      line-height: 1.6;
-      color: var(--text);
-      background-color: var(--bg);
-      overflow-x: hidden;
-      /* Reserve room on phones so the sticky bottom bar never covers the footer */
-      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      line-height: 1.58;
+      /* Reserve room on phones so the fixed bottom bar never covers the footer */
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
     }
 
-    img,
-    svg {
-      display: block;
-      max-width: 100%;
+    @media (max-width: 767px) {
+      html {
+        scroll-padding-bottom: 6.25rem;
+      }
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-head);
+      margin: 0;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .nowrap {
+      white-space: nowrap;
     }
 
     a {
       color: inherit;
     }
 
-    /* Clear keyboard focus ring for accessibility */
-    :focus-visible {
-      outline: 3px solid var(--orange);
-      outline-offset: 2px;
+    ::selection {
+      background-color: var(--ink);
+      color: var(--paper);
     }
 
-    /* Skip link hidden until a keyboard user tabs to it */
+    /* High-contrast keyboard focus ring everywhere */
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .dark-surface :focus-visible,
+    .site-footer :focus-visible {
+      outline-color: var(--paper);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
     .skip-link {
       position: absolute;
       left: 12px;
-      top: -100px;
-      z-index: 200;
-      background: var(--green);
-      color: #FFFFFF;
+      top: -120px;
+      z-index: 300;
+      background-color: var(--ink);
+      color: var(--paper);
       padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
     }
 
@@ -98,7 +124,6 @@
       top: 12px;
     }
 
-    /* Shared centered page container */
     .container {
       width: 100%;
       max-width: var(--container-max);
@@ -109,659 +134,645 @@
     }
 
     /* ==========================================================================
-       3. TOP BAR & NAVIGATION
+       3. SHARED BUTTONS, STAMPS & SECTION RULES
        ========================================================================== */
-    .topbar {
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 56px;
-      padding-top: 8px;
-      padding-bottom: 8px;
-    }
-
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--green);
-      text-decoration: none;
-    }
-
-    .sample-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: var(--amber-soft);
-      color: var(--amber-text);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: none;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding: 6px 2px;
-    }
-
-    .nav-links a:hover {
-      color: var(--green);
-    }
-
-    /* ==========================================================================
-       4. SHARED BUTTONS, CARDS & SECTION HEADINGS
-       ========================================================================== */
-    .section {
-      padding-top: var(--space-section);
-      padding-bottom: var(--space-section);
-      scroll-margin-top: 16px;
-    }
-
-    .section--alt {
-      background-color: var(--surface-alt);
-    }
-
-    .section-header {
-      margin-bottom: 24px;
-    }
-
-    .section-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 14px;
-      margin-bottom: 8px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: clamp(1.45rem, 3.5vw, 1.95rem);
-      line-height: 1.25;
-      color: var(--green);
-      letter-spacing: -0.015em;
-    }
-
-    .section-subtitle {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 64ch;
-    }
-
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       min-height: 48px;
       padding: 12px 20px;
-      border-radius: var(--radius-btn);
-      font-family: inherit;
-      font-size: 1rem;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
       font-weight: 700;
       line-height: 1.2;
+      text-align: center;
       text-decoration: none;
-      cursor: pointer;
       border: 2px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      border-radius: 2px;
+      cursor: pointer;
     }
 
-    .btn:active {
-      transform: translateY(1px);
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
     }
 
-    .btn-primary {
-      background-color: var(--orange);
-      color: var(--orange-text);
+    .btn-accent:hover {
+      background-color: #9D360E;
+      border-color: #9D360E;
     }
 
-    .btn-primary:hover {
-      background-color: var(--orange-hover);
+    .btn-ink {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
     }
 
-    .btn-secondary-light {
+    .btn-ink:hover {
+      background-color: #0D2419;
+      border-color: #0D2419;
+    }
+
+    .btn-ink-outline {
       background-color: transparent;
-      color: #F9F7F2;
-      border-color: rgba(249, 247, 242, 0.72);
+      color: var(--ink);
+      border-color: var(--ink);
     }
 
-    .btn-secondary-light:hover {
-      background-color: rgba(249, 247, 242, 0.12);
-      border-color: #FFFFFF;
+    .btn-ink-outline:hover {
+      background-color: var(--ink-tint);
     }
 
-    .btn-secondary-green {
-      background-color: var(--surface);
-      color: var(--green);
-      border-color: var(--green);
+    .btn-small {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
     }
 
-    .btn-secondary-green:hover {
-      background-color: var(--green-soft);
+    .stamp-tag {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--on-accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
     }
 
-    .btn-subtle {
-      background-color: var(--green-soft);
-      color: var(--green);
-      width: 100%;
+    .confirm-kicker {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .btn-subtle:hover {
-      background-color: #DAE8DF;
+    .section-head-stack .confirm-kicker {
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    .section {
+      padding-top: 44px;
+      padding-bottom: 44px;
+      border-top: 2px solid var(--rule-strong);
+      scroll-margin-top: 16px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.6rem, 3.8vw, 2.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    .section-note {
+      margin: 8px 0 0;
+      font-size: 0.98rem;
+      max-width: 62ch;
+    }
+
+    .section-head-stack {
+      margin-bottom: 22px;
+      max-width: 68ch;
+    }
+
+    .section-head-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 20px;
+      margin-bottom: 8px;
     }
 
     /* ==========================================================================
-       5. HERO SECTION (Section 1)
+       4. HERO SECTION (OPTION C + MOBILE ORDER ADJUSTMENTS)
+       Mobile order: Title & "PG near ADYPU" -> WhatsApp & Call -> Address & Hours
+       -> small concept-sample stamp.
+       Desktop: 230px left directory rail + broad right notice canvas.
        ========================================================================== */
-    .hero {
-      padding-top: 24px;
-      padding-bottom: 32px;
+    .hero-section {
+      padding-top: 20px;
+      padding-bottom: 36px;
     }
 
-    .hero-box {
-      position: relative;
-      overflow: hidden;
-      background-color: var(--green);
-      color: #F9F7F2;
-      border-radius: 20px;
-      padding: 28px 20px;
-      box-shadow: 0 10px 28px rgba(27, 67, 50, 0.16);
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
     }
 
-    /* Subtle warm geometric background accent */
-    .hero-box::after {
-      content: "";
-      position: absolute;
-      right: -60px;
-      top: -60px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(242, 143, 70, 0.22) 0%, rgba(242, 143, 70, 0) 70%);
-      pointer-events: none;
+    /* On mobile, show the main notice block first and the compact rail info below */
+    .hero-main {
+      order: 1;
     }
 
-    .hero-eyebrow {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.14);
-      color: #F9F7F2;
-      font-size: 0.78rem;
-      font-weight: 600;
+    .hero-rail {
+      order: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 2px solid var(--ink);
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.9rem, 5.5vw, 2.85rem);
-      line-height: 1.15;
+    .hero-title {
+      font-size: clamp(2.35rem, 8vw, 4.65rem);
+      line-height: 0.98;
       letter-spacing: -0.02em;
-      color: #FFFFFF;
+      margin-bottom: 10px;
     }
 
-    .hero-tagline {
-      margin: 0 0 20px;
-      font-size: clamp(1.08rem, 2.5vw, 1.3rem);
-      color: #E8F0EB;
-      font-weight: 500;
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .hero-split {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
     .hero-actions {
+      order: 1;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .hero-facts {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      font-size: 0.94rem;
-      color: #E8F0EB;
-    }
-
-    .hero-fact-item {
-      display: flex;
-      align-items: flex-start;
       gap: 10px;
     }
 
-    .hero-fact-item svg {
-      flex-shrink: 0;
-      margin-top: 3px;
-      color: var(--orange);
-    }
-
-    /* ==========================================================================
-       6. ROOMS AND RENT (Section 2)
-       ========================================================================== */
-    .rooms-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .room-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .room-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .room-card h3 {
+    .hero-address {
+      order: 2;
       margin: 0;
-      font-size: 1.25rem;
-      color: var(--green);
-    }
-
-    .room-tag {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: var(--green-soft);
-      color: var(--green);
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .room-price-row {
-      padding: 12px 14px;
-      border-radius: 12px;
-      background-color: var(--surface-alt);
-      border: 1px dashed var(--border);
-    }
-
-    .room-price-label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-
-    .room-price-value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--green);
-    }
-
-    .room-note {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    .confirm-callout {
-      margin-top: 20px;
-      padding: 16px 18px;
-      border-radius: 14px;
-      background-color: var(--amber-soft);
-      border: 1px solid #F0D2B8;
-      color: var(--amber-text);
-      font-size: 0.95rem;
-    }
-
-    .confirm-callout strong {
-      color: #5C2507;
-    }
-
-    /* ==========================================================================
-       7. FACILITIES (Section 3)
-       ========================================================================== */
-    .facilities-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .facility-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 18px;
-    }
-
-    .facility-icon {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background-color: var(--green-soft);
-      color: var(--green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .facility-card h3 {
-      margin: 0 0 4px;
-      font-size: 1.08rem;
-      color: var(--green);
-    }
-
-    .facility-card p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       8. FOOD / WEEKLY SAMPLE MENU (Section 4)
-       ========================================================================== */
-    .menu-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0 12px;
-    }
-
-    /* On phones (360px), hide the table header and stack each day as a card
-       so there is zero sideways scrolling and all meals are easy to read. */
-    .menu-table thead {
-      display: none;
-    }
-
-    .menu-table tbody,
-    .menu-table tr,
-    .menu-table th,
-    .menu-table td {
-      display: block;
-      width: 100%;
-    }
-
-    .menu-table tr {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      overflow: hidden;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .menu-table th[scope="row"] {
-      background-color: var(--green);
-      color: #FFFFFF;
-      text-align: left;
-      padding: 10px 16px;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .menu-table td {
-      padding: 10px 16px;
-      border-top: 1px solid var(--surface-alt);
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
       font-size: 0.96rem;
     }
 
-    .menu-table td::before {
-      content: attr(data-label);
-      display: block;
-      font-size: 0.78rem;
+    /* Small, quiet concept-sample stamp on mobile; full terracotta stamp on desktop rail */
+    .concept-stamp {
+      order: 2;
+      display: inline-block;
+      align-self: flex-start;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      background-color: transparent;
+      padding: 2px 7px;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--green-mid);
-      margin-bottom: 2px;
+      letter-spacing: 0.05em;
     }
 
-    /* ==========================================================================
-       9. GALLERY PLACEHOLDERS (Section 5)
-       ========================================================================== */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .gallery-item {
-      margin: 0;
-      background-color: var(--surface);
-      border: 2px dashed #B9C7BD;
-      border-radius: var(--radius-card);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-    }
-
-    .gallery-placeholder-box {
-      min-height: 180px;
-      background-color: var(--surface-alt);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 20px;
-      color: var(--green);
-      text-align: center;
-    }
-
-    .gallery-placeholder-label {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .gallery-item figcaption {
-      padding: 14px 16px;
+    .rail-hours {
+      order: 1;
       font-size: 0.92rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
+      margin: 0;
     }
 
-    /* ==========================================================================
-       10. LOCATION (Section 6)
-       ========================================================================== */
-    .location-card {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .location-details {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .location-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .location-row svg {
-      flex-shrink: 0;
-      margin-top: 3px;
-      color: var(--green);
-    }
-
-    .location-label {
+    .rail-hours strong {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
     }
 
-    .location-value {
-      font-size: 1.02rem;
+    .hero-nav {
+      display: none;
+    }
+
+    .rail-index {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    .rail-index li {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .rail-index a {
+      display: block;
+      padding: 8px 0;
+      text-decoration: none;
       font-weight: 600;
-      color: var(--text);
+      font-size: 0.94rem;
     }
 
-    .location-phone-link {
-      color: var(--green);
+    .rail-index a:hover {
+      color: var(--accent);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    .map-cta-box {
-      background-color: var(--green-soft);
-      border: 1px solid #C6DBCE;
-      border-radius: 14px;
-      padding: 22px 18px;
+    /* ==========================================================================
+       5. FEATURED EXTERIOR PHOTO PLACEHOLDER (BORROWED FROM OPTION B)
+       Placed right after the hero, before Rooms & Rent.
+       ========================================================================== */
+    .lead-photo-band {
+      padding-top: 0;
+      padding-bottom: 40px;
+    }
+
+    .lead-photo-frame {
+      margin: 0;
+      background-color: var(--ink);
+      color: var(--paper);
+      padding: 12px;
+      border: 2px solid var(--ink);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .lead-photo-canvas {
+      background-color: var(--paper);
+      color: var(--ink);
+      padding: 10px;
+    }
+
+    .lead-photo-dashed {
+      border: 1.5px dashed var(--ink);
+      min-height: 185px;
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      gap: 12px;
+      gap: 8px;
     }
 
-    .map-cta-box h3 {
-      margin: 0;
-      font-size: 1.12rem;
-      color: var(--green);
+    .lead-photo-dashed h2 {
+      font-size: 1.3rem;
+      line-height: 1.2;
     }
 
-    .map-cta-box p {
+    .lead-photo-dashed p {
       margin: 0;
       font-size: 0.94rem;
-      color: var(--text-muted);
+      max-width: 48ch;
+    }
+
+    .lead-photo-caption {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    .lead-photo-caption p {
+      margin: 0;
+    }
+
+    .lead-photo-meta {
+      padding-top: 12px;
+      border-top: 1px solid rgba(245, 240, 228, 0.32);
+      font-size: 0.86rem;
     }
 
     /* ==========================================================================
-       11. ENQUIRY FORM (Section 7)
+       6. SHARED ACCESSIBLE NOTICEBOARD TABLES (ROOMS & RENT + FOOD MENU)
        ========================================================================== */
-    .enquiry-layout {
+    .section-head-split {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: start;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
-    .enquiry-side-card h3 {
-      margin: 0 0 10px;
+    .notice-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    /* Keep table headers in the accessibility tree on mobile while stacking rows */
+    .notice-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .notice-table tbody,
+    .notice-table tr,
+    .notice-table th,
+    .notice-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .notice-table tbody tr {
+      border: 2px solid var(--ink);
+      margin-bottom: 14px;
+      background-color: var(--paper);
+    }
+
+    .notice-table tbody tr:last-child {
+      margin-bottom: 0;
+    }
+
+    .notice-table th[scope="row"] {
+      background-color: var(--ink);
+      color: var(--paper);
+      text-align: left;
+      padding: 10px 14px;
+      font-family: var(--font-head);
       font-size: 1.12rem;
-      color: var(--green);
     }
 
-    .enquiry-checklist {
-      margin: 0 0 18px;
-      padding-left: 18px;
-      color: var(--text-muted);
+    .notice-table td {
+      padding: 10px 14px;
+      border-top: 1px solid var(--rule);
       font-size: 0.95rem;
     }
 
-    .enquiry-checklist li + li {
-      margin-top: 6px;
+    .cell-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 2px;
     }
 
-    .enquiry-direct-box {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background-color: var(--surface-alt);
-      border: 1px solid var(--border);
+    .rent-ask {
+      font-weight: 700;
+      font-size: 1.04rem;
+    }
+
+    .table-footnote {
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border-left: 4px solid var(--accent);
+      background-color: var(--ink-tint);
       font-size: 0.94rem;
     }
 
-    .enquiry-direct-box p {
-      margin: 0;
+    /* ==========================================================================
+       7. FACILITIES (RULED DIRECTORY — NO ICON GRID, NO IDENTICAL CARDS)
+       ========================================================================== */
+    .facilities-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
     }
 
-    .enquiry-direct-box p + p {
+    .facilities-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .facilities-list {
+      margin: 0;
+      border-top: 2px solid var(--ink);
+    }
+
+    .facilities-row {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .facilities-row dt {
+      font-family: var(--font-head);
+      font-size: 1.14rem;
+      font-weight: 700;
+    }
+
+    .facilities-row dd {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    /* ==========================================================================
+       8. GALLERY (BIG UNEVEN REAL-PHOTO PLACEHOLDER AREAS)
+       ========================================================================== */
+    .gallery-asymmetric {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .photo-box {
+      margin: 0;
+      border: 2px solid var(--ink);
+      background-color: var(--paper);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .photo-box-inner {
+      flex: 1;
+      border: 1.5px dashed var(--ink);
+      background-color: var(--ink-tint);
+      min-height: 175px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .photo-box-title {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .photo-box figcaption {
+      font-size: 0.92rem;
+    }
+
+    /* ==========================================================================
+       9. LOCATION & HOURS (ASYMMETRIC INK CALLOUT + PLAIN ADDRESS TABLE)
+       ========================================================================== */
+    .location-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .location-dl {
+      margin: 0;
+      border-top: 2px solid var(--ink);
+    }
+
+    .location-dl-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .location-dl-row dt {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .location-dl-row dd {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .location-phone {
+      font-weight: 700;
+      text-underline-offset: 3px;
+    }
+
+    .directions-box {
+      background-color: var(--ink);
+      color: var(--paper);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .directions-box h3 {
+      color: var(--paper);
+      font-size: 1.35rem;
+    }
+
+    .directions-box p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       10. ENQUIRY SECTION (CHECKLIST LEFT, PRINTED SLIP FORM RIGHT)
+       ========================================================================== */
+    .enquiry-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .enquiry-notes {
+      border-left: 4px solid var(--ink);
+      padding-left: 16px;
+    }
+
+    .enquiry-notes h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .enquiry-notes ul {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      font-size: 0.95rem;
+    }
+
+    .enquiry-notes li + li {
       margin-top: 6px;
     }
 
-    .form-grid {
+    .enquiry-form-box {
+      border: 2px solid var(--ink);
+      padding: 20px 16px;
+      background-color: var(--paper);
+    }
+
+    .form-fields {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
     }
 
-    .field-group {
+    .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .field-group label {
+    .field label {
       font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--green);
+      font-size: 0.95rem;
     }
 
-    .field-group input,
-    .field-group select {
+    .field input,
+    .field select {
       width: 100%;
       min-height: 48px;
-      padding: 11px 14px;
-      font-family: inherit;
+      padding: 10px 12px;
+      font-family: var(--font-body);
       font-size: 1rem;
-      color: var(--text);
-      background-color: var(--surface);
-      border: 1.5px solid #BFC9C2;
-      border-radius: 10px;
-      appearance: auto;
+      color: var(--ink);
+      background-color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 2px;
     }
 
-    .field-group input:focus,
-    .field-group select:focus {
-      border-color: var(--green);
-    }
-
-    .field-group input[aria-invalid="true"] {
-      border-color: var(--error);
-      background-color: var(--error-bg);
+    .field input[aria-invalid="true"] {
+      border-color: var(--accent);
+      background-color: #FDF2EC;
     }
 
     .field-error {
       margin: 0;
       font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--error);
+      font-weight: 700;
+      color: var(--accent);
       min-height: 1.2em;
     }
 
-    .form-helper {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+    .form-hint {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+    }
+
+    html:not(.has-js) #enquiry-form {
+      display: none;
+    }
+
+    .noscript-note {
+      margin: 0;
+      padding: 14px;
+      background-color: var(--ink-tint);
+      border-left: 4px solid var(--accent);
+      font-size: 0.96rem;
+    }
+
+    .noscript-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
     }
 
     .enquiry-preview {
       margin-top: 18px;
-      padding: 16px;
-      border-radius: 12px;
-      background-color: var(--green-soft);
-      border: 1px solid #C6DBCE;
+      padding: 14px;
+      border: 2px solid var(--ink);
+      background-color: var(--ink-tint);
     }
 
     .enquiry-preview[hidden] {
@@ -769,88 +780,75 @@
     }
 
     .enquiry-preview h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-      color: var(--green);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
     }
 
     .enquiry-preview p {
       margin: 0 0 12px;
       font-size: 0.94rem;
-      color: var(--text);
       word-break: break-word;
     }
 
     /* ==========================================================================
-       12. FOOTER (Section 8) & MOBILE STICKY BAR
+       11. FOOTER & MOBILE STICKY BAR
        ========================================================================== */
     .site-footer {
-      background-color: var(--green);
-      color: #E8F0EB;
-      padding-top: 28px;
-      padding-bottom: 28px;
-      text-align: center;
+      background-color: var(--ink);
+      color: var(--paper);
+      padding-top: 24px;
+      padding-bottom: 24px;
+      border-top: 4px solid var(--accent);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .site-footer p {
       margin: 0;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
-    .footer-sub {
-      margin-top: 6px !important;
-      font-size: 0.88rem !important;
-      color: #C4D6CA;
+    .site-footer .footer-meta {
+      font-size: 0.86rem;
+      opacity: 0.9;
     }
 
-    /* Sticky bottom action bar shown only on phones / small screens */
     .sticky-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 100;
+      z-index: 150;
       display: flex;
       gap: 10px;
       padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-      background-color: rgba(255, 255, 255, 0.97);
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -4px 16px rgba(27, 67, 50, 0.1);
+      background-color: var(--paper);
+      border-top: 2px solid var(--ink);
     }
 
     .sticky-bar .btn {
       flex: 1 1 0;
       padding: 10px 12px;
-      font-size: 0.96rem;
     }
 
     /* ==========================================================================
-       13. RESPONSIVE BREAKPOINTS (Tablet & Laptop)
+       12. RESPONSIVE BREAKPOINTS (TABLET & 1280px LAPTOP)
        ========================================================================== */
     @media (min-width: 600px) {
-      .hero-box {
-        padding: 40px 36px;
-      }
-
       .hero-actions {
         flex-direction: row;
         flex-wrap: wrap;
       }
 
-      .hero-facts {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
+      .hero-actions .btn {
+        flex: 0 0 auto;
       }
 
-      .facilities-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .form-grid {
+      .form-fields {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
@@ -861,443 +859,534 @@
 
     @media (min-width: 768px) {
       body {
-        /* Sticky bar is hidden on laptops/tablets, so extra bottom space is not needed */
         padding-bottom: 0;
-      }
-
-      .nav-links {
-        display: flex;
       }
 
       .sticky-bar {
         display: none;
       }
 
-      .rooms-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+      /* Option C desktop hero: left directory rail + broad right notice */
+      .hero-section {
+        padding-top: 28px;
+        padding-bottom: 44px;
       }
 
-      .facilities-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+      .hero-grid {
+        grid-template-columns: 230px 1fr;
+        gap: 36px;
+        align-items: start;
       }
 
-      .location-card {
-        grid-template-columns: 1.2fr 0.8fr;
+      .hero-rail {
+        grid-column: 1;
+        grid-row: 1;
+        order: 0;
+        border-top: 0;
+        border-right: 2px solid var(--ink);
+        padding-top: 0;
+        padding-right: 24px;
+        gap: 16px;
+      }
+
+      .hero-main {
+        grid-column: 2;
+        grid-row: 1;
+        order: 0;
+      }
+
+      .concept-stamp {
+        order: 0;
+        background-color: var(--accent);
+        color: var(--on-accent);
+        border: 0;
+        padding: 6px 10px;
+        font-size: 0.76rem;
+      }
+
+      .rail-hours {
+        order: 0;
+      }
+
+      .hero-nav {
+        display: block;
+      }
+
+      .hero-split {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+        padding-top: 18px;
+        border-top: 2px solid var(--ink);
+        align-items: start;
+      }
+
+      .hero-address {
+        order: 1;
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .hero-actions {
+        order: 2;
+        flex-direction: column;
         align-items: stretch;
       }
 
-      .enquiry-layout {
-        grid-template-columns: 1.35fr 0.85fr;
-        align-items: stretch;
+      /* Lead photo band (borrowed from Option B) */
+      .lead-photo-frame {
+        grid-template-columns: 1.5fr 0.8fr;
+        gap: 24px;
+        padding: 20px;
       }
 
-      /* Restore classic multi-column table layout on laptops/wider screens */
-      .menu-table {
-        border-collapse: collapse;
-        border-spacing: 0;
-        background-color: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-card);
-        overflow: hidden;
-        box-shadow: var(--shadow-card);
+      .lead-photo-canvas {
+        padding: 14px;
       }
 
-      .menu-table thead {
+      .lead-photo-dashed {
+        min-height: 275px;
+      }
+
+      /* Uneven section splits */
+      .section-head-split {
+        grid-template-columns: 1fr 1.25fr;
+        gap: 32px;
+        align-items: end;
+      }
+
+      /* Restore multi-column table geometry on tablet/laptop */
+      .notice-table {
+        border: 2px solid var(--ink);
+        background-color: var(--paper);
+      }
+
+      .notice-table thead {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip-path: none;
+        white-space: normal;
         display: table-header-group;
       }
 
-      .menu-table thead tr {
-        display: table-row;
-        border: 0;
-        border-radius: 0;
-        margin-bottom: 0;
-        box-shadow: none;
-        background-color: var(--green);
-        color: #FFFFFF;
-      }
-
-      .menu-table tbody {
+      .notice-table tbody {
         display: table-row-group;
       }
 
-      .menu-table tbody tr {
+      .notice-table tr,
+      .notice-table tbody tr {
         display: table-row;
         border: 0;
-        border-radius: 0;
         margin-bottom: 0;
-        box-shadow: none;
-        background-color: var(--surface);
       }
 
-      .menu-table tbody tr:nth-child(even) {
-        background-color: #FAF8F3;
+      .notice-table tbody tr:nth-child(even) {
+        background-color: var(--ink-tint);
       }
 
-      .menu-table th,
-      .menu-table td {
+      .notice-table th,
+      .notice-table td {
         display: table-cell;
         width: auto;
-        padding: 14px 16px;
+        padding: 13px 16px;
         text-align: left;
         vertical-align: top;
-        border-top: 1px solid var(--border);
+        border-top: 1px solid var(--rule);
+        border-left: 1px solid var(--rule);
       }
 
-      .menu-table thead th {
+      .notice-table th:first-child,
+      .notice-table td:first-child {
+        border-left: 0;
+      }
+
+      .notice-table thead th {
+        background-color: var(--ink);
+        color: var(--paper);
         border-top: 0;
-        background-color: var(--green);
-        color: #FFFFFF;
-        font-size: 0.92rem;
+        border-left: 1px solid rgba(245, 240, 228, 0.25);
+        font-family: var(--font-body);
+        font-size: 0.82rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
       }
 
-      .menu-table th[scope="row"] {
+      .notice-table thead th:first-child {
+        border-left: 0;
+      }
+
+      .notice-table th[scope="row"] {
         background-color: transparent;
-        color: var(--green);
-        font-weight: 700;
+        color: var(--ink);
+        font-size: 1.05rem;
         white-space: nowrap;
       }
 
-      .menu-table td::before {
+      .cell-label {
         display: none;
+      }
+
+      /* Facilities: 0.8fr intro left, 1.3fr ruled list right */
+      .facilities-layout {
+        grid-template-columns: 0.8fr 1.3fr;
+        gap: 40px;
+        align-items: start;
+      }
+
+      .facilities-row {
+        grid-template-columns: 185px 1fr;
+        gap: 18px;
+        align-items: baseline;
+      }
+
+      /* Gallery: varied photo dimensions across row 1 and row 2 */
+      .gallery-asymmetric {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .photo-wide {
+        grid-column: span 7;
+      }
+
+      .photo-narrow {
+        grid-column: span 5;
+      }
+
+      .photo-tall .photo-box-inner {
+        min-height: 270px;
+      }
+
+      .photo-short .photo-box-inner {
+        min-height: 205px;
+      }
+
+      /* Location: address dl left, dark directions callout right (matches DOM order) */
+      .location-layout {
+        grid-template-columns: 1.22fr 0.78fr;
+        gap: 32px;
+        align-items: stretch;
+      }
+
+      .location-dl-row {
+        grid-template-columns: 145px 1fr;
+        gap: 14px;
+        align-items: baseline;
+      }
+
+      /* Enquiry: reversed rhythm (checklist left 0.8fr, form right 1.2fr) */
+      .enquiry-grid {
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 36px;
+        align-items: start;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Keyboard users can jump straight past the top bar -->
   <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- Top Header -->
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand-mark" href="#top">
-        <span>Comfort PG Hostel</span>
-        <span class="sample-pill">Concept Sample</span>
-      </a>
-      <nav aria-label="Page sections">
-        <ul class="nav-links">
-          <li><a href="#rooms">Rooms</a></li>
-          <li><a href="#facilities">Facilities</a></li>
-          <li><a href="#food">Food</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#location">Location</a></li>
-          <li><a href="#enquiry">Enquiry</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
 
   <main id="main-content">
     <!-- ======================================================================
-         SECTION 1: HERO
+         SECTION 1: HERO (OPTION C WITH MOBILE HIERARCHY ADJUSTMENTS)
          ====================================================================== -->
-    <section class="hero" id="top" aria-labelledby="hero-heading">
+    <section class="hero-section" id="top" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="hero-box">
-          <span class="hero-eyebrow">Concept Sample · Not Official Site</span>
-          <h1 id="hero-heading">Comfort PG Hostel</h1>
-          <p class="hero-tagline">PG near ADYPU, Lohgaon</p>
+        <div class="hero-grid">
+          <div class="hero-main">
+            <h1 class="hero-title" id="hero-heading">Comfort PG Hostel</h1>
+            <p class="hero-sub">PG near ADYPU, Lohgaon</p>
 
-          <div class="hero-actions">
-            <a
-              class="btn btn-primary"
-              href="https://wa.me/917499194413?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20rooms%20at%20Comfort%20PG%20Hostel%20near%20ADYPU."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <!-- Chat bubble icon -->
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-              </svg>
-              WhatsApp
-            </a>
-            <a class="btn btn-secondary-light" href="tel:+917499194413">
-              <!-- Phone icon -->
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              Call +91 74991 94413
-            </a>
+            <div class="hero-split">
+              <div class="hero-actions">
+                <a
+                  class="btn btn-accent"
+                  href="https://wa.me/917499194413?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20rooms%20at%20Comfort%20PG%20Hostel%20near%20ADYPU."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+                </a>
+                <a class="btn btn-ink" href="tel:+917499194413">
+                  Call +91 74991 94413
+                </a>
+              </div>
+
+              <p class="hero-address">
+                DY Patil University Rd, Lohgaon, Pune 411047<br>
+                About 900 m in a straight line from the ADYPU map pin.
+              </p>
+            </div>
           </div>
 
-          <!-- Verified map listing facts -->
-          <div class="hero-facts">
-            <div class="hero-fact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span>About 900 m (straight line) from the ADYPU map pin</span>
-            </div>
-            <div class="hero-fact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span>Listed hours: 10 AM to 9 PM, all days</span>
-            </div>
-            <div class="hero-fact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-              </svg>
-              <span>DY Patil University Rd, Lohgaon, Pune 411047</span>
-            </div>
-          </div>
+          <aside class="hero-rail" aria-label="Notice index and timings">
+            <span class="concept-stamp">Concept Sample · Not Official Site</span>
+
+            <nav class="hero-nav" aria-label="Page sections">
+              <ul class="rail-index">
+                <li><a href="#rooms">Rooms &amp; Rent</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#food">Weekly Menu</a></li>
+                <li><a href="#gallery">Photo Slots</a></li>
+                <li><a href="#location">Location &amp; Hours</a></li>
+                <li><a href="#enquiry">WhatsApp Enquiry</a></li>
+              </ul>
+            </nav>
+
+            <p class="rail-hours">
+              <strong>Listed hours: <span class="nowrap">10 AM to 9 PM</span>, all days</strong>
+              <span>Phone: <span class="nowrap">+91 74991 94413</span></span>
+            </p>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 2: ROOMS AND RENT
+         FEATURED REAL-PHOTO PLACEHOLDER RIGHT AFTER HERO (BORROWED FROM B)
+         ====================================================================== -->
+    <section class="lead-photo-band" aria-labelledby="lead-photo-heading">
+      <div class="container">
+        <figure class="lead-photo-frame dark-surface">
+          <div class="lead-photo-canvas">
+            <div class="lead-photo-dashed">
+              <span class="stamp-tag">Photo Placeholder</span>
+              <h2 id="lead-photo-heading">Building Exterior &amp; Entrance</h2>
+              <p>
+                Reserved for a real wide photograph of Comfort PG Hostel taken by the owner. No stock photos or copied Google listing images are placed here.
+              </p>
+            </div>
+          </div>
+          <figcaption class="lead-photo-caption">
+            <p>
+              <strong>Why this slot sits here:</strong> Students and parents visiting from ADYPU want to recognise the building gate and road approach immediately before calling.
+            </p>
+            <p class="lead-photo-meta">
+              To be added only after the owner shares original photos with permission.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: ROOMS AND RENT (CLEAR TABLE, MARKED TO BE CONFIRMED)
          ====================================================================== -->
     <section class="section" id="rooms" aria-labelledby="rooms-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="section-title-row">
-            <h2 class="section-title" id="rooms-heading">Rooms &amp; Rent</h2>
-            <span class="sample-pill">Sample options · Ask to confirm</span>
+        <div class="section-head-stack">
+          <div class="section-head-bar">
+            <h2 class="section-heading" id="rooms-heading">Rooms &amp; Monthly Rent</h2>
+            <span class="stamp-tag">To be confirmed</span>
           </div>
-          <p class="section-subtitle">
-            Room availability, monthly rent, security deposit, notice period, and boys/girls occupancy are confirmed directly by the owner.
+          <p class="section-note">
+            Sample sharing options below. Monthly rent, security deposit, notice period, and boys/girls occupancy are to be confirmed with the owner.
           </p>
         </div>
 
-        <div class="rooms-grid">
-          <!-- Single sharing card -->
-          <article class="card room-card">
-            <div>
-              <div class="room-head">
-                <h3>Single Sharing</h3>
-                <span class="room-tag">1 Bed</span>
-              </div>
-              <div class="room-price-row" style="margin-top: 14px; margin-bottom: 12px;">
-                <span class="room-price-label">Monthly Rent</span>
-                <span class="room-price-value">Ask for price</span>
-              </div>
-              <p class="room-note">
-                Private single-occupancy option. Ask the owner for current availability, furnishing, deposit, and notice period.
-              </p>
-            </div>
-            <button type="button" class="btn btn-subtle js-select-room" data-room="Single Sharing">
-              Enquire for Single
-            </button>
-          </article>
+        <table class="notice-table" role="table" aria-label="Sample PG room options and rent inquiry">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Room Type</th>
+              <th scope="col" role="columnheader">Occupancy</th>
+              <th scope="col" role="columnheader">Monthly Rent</th>
+              <th scope="col" role="columnheader">Deposit &amp; Notice</th>
+              <th scope="col" role="columnheader">Enquire</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">Single Sharing</th>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Occupancy</span>
+                1 student per room (to be confirmed)
+              </td>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Monthly Rent</span>
+                <span class="rent-ask">Ask for price</span>
+              </td>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Deposit &amp; Notice</span>
+                To be confirmed with owner
+              </td>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Enquire</span>
+                <button type="button" class="btn btn-ink-outline btn-small js-select-room" data-room="Single Sharing">
+                  Select Single
+                </button>
+              </td>
+            </tr>
 
-          <!-- Double sharing card -->
-          <article class="card room-card">
-            <div>
-              <div class="room-head">
-                <h3>Double Sharing</h3>
-                <span class="room-tag">2 Beds</span>
-              </div>
-              <div class="room-price-row" style="margin-top: 14px; margin-bottom: 12px;">
-                <span class="room-price-label">Monthly Rent</span>
-                <span class="room-price-value">Ask for price</span>
-              </div>
-              <p class="room-note">
-                Two-person shared room option. Ask the owner for current availability, included meals, deposit, and notice period.
-              </p>
-            </div>
-            <button type="button" class="btn btn-subtle js-select-room" data-room="Double Sharing">
-              Enquire for Double
-            </button>
-          </article>
+            <tr role="row">
+              <th scope="row" role="rowheader">Double Sharing</th>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Occupancy</span>
+                2 students per room (to be confirmed)
+              </td>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Monthly Rent</span>
+                <span class="rent-ask">Ask for price</span>
+              </td>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Deposit &amp; Notice</span>
+                To be confirmed with owner
+              </td>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Enquire</span>
+                <button type="button" class="btn btn-ink-outline btn-small js-select-room" data-room="Double Sharing">
+                  Select Double
+                </button>
+              </td>
+            </tr>
 
-          <!-- Triple sharing card -->
-          <article class="card room-card">
-            <div>
-              <div class="room-head">
-                <h3>Triple Sharing</h3>
-                <span class="room-tag">3 Beds</span>
-              </div>
-              <div class="room-price-row" style="margin-top: 14px; margin-bottom: 12px;">
-                <span class="room-price-label">Monthly Rent</span>
-                <span class="room-price-value">Ask for price</span>
-              </div>
-              <p class="room-note">
-                Three-person shared room option. Ask the owner for current availability, included meals, deposit, and notice period.
-              </p>
-            </div>
-            <button type="button" class="btn btn-subtle js-select-room" data-room="Triple Sharing">
-              Enquire for Triple
-            </button>
-          </article>
-        </div>
+            <tr role="row">
+              <th scope="row" role="rowheader">Triple Sharing</th>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Occupancy</span>
+                3 students per room (to be confirmed)
+              </td>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Monthly Rent</span>
+                <span class="rent-ask">Ask for price</span>
+              </td>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Deposit &amp; Notice</span>
+                To be confirmed with owner
+              </td>
+              <td role="cell">
+                <span class="cell-label" aria-hidden="true">Enquire</span>
+                <button type="button" class="btn btn-ink-outline btn-small js-select-room" data-room="Triple Sharing">
+                  Select Triple
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
-        <div class="confirm-callout">
-          <strong>To confirm with owner:</strong> Which sharing options are currently offered, exact monthly rent, refundable deposit, notice period, and whether rooms are for boys, girls, or separate wings.
-        </div>
+        <p class="table-footnote">
+          <strong>To be confirmed with owner:</strong> Exact rent with or without mess, boys/girls/separate wings, security deposit, and notice period.
+        </p>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 3: FACILITIES
+         SECTION 3: FACILITIES (RULED SPECIFICATION LIST, TO BE CONFIRMED)
          ====================================================================== -->
-    <section class="section section--alt" id="facilities" aria-labelledby="facilities-heading">
+    <section class="section" id="facilities" aria-labelledby="facilities-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="section-title-row">
-            <h2 class="section-title" id="facilities-heading">Facilities</h2>
-            <span class="sample-pill">Sample list, to be confirmed</span>
+        <div class="facilities-layout">
+          <div class="facilities-intro">
+            <h2 class="section-heading" id="facilities-heading">Facilities &amp; Rules</h2>
+            <span class="confirm-kicker">Sample list · To be confirmed</span>
+            <p class="section-note">
+              Every item listed here is unconfirmed until verified directly with the owner.
+            </p>
           </div>
-          <p class="section-subtitle">
-            Sample list, to be confirmed with the owner before publishing an official website.
-          </p>
-        </div>
 
-        <div class="facilities-grid">
-          <article class="card facility-card">
-            <div class="facility-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-                <line x1="12" y1="20" x2="12.01" y2="20"></line>
-              </svg>
+          <dl class="facilities-list">
+            <div class="facilities-row">
+              <dt>Wi-Fi</dt>
+              <dd>Broadband internet for college coursework and online classes — to be confirmed.</dd>
             </div>
-            <div>
-              <h3>Wi-Fi</h3>
-              <p>Internet access for study &amp; classes (ask to confirm).</p>
+            <div class="facilities-row">
+              <dt>Meals / Mess</dt>
+              <dd>Daily breakfast, lunch, and dinner arrangements — inclusion and timings to be confirmed.</dd>
             </div>
-          </article>
-
-          <article class="card facility-card">
-            <div class="facility-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-                <path d="M7 2v20"></path>
-                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"></path>
-              </svg>
+            <div class="facilities-row">
+              <dt>Daily Cleaning</dt>
+              <dd>Room sweeping and washroom cleaning schedule — to be confirmed.</dd>
             </div>
-            <div>
-              <h3>Meals</h3>
-              <p>Daily hostel mess / meals (timings &amp; inclusion to be confirmed).</p>
+            <div class="facilities-row">
+              <dt>Laundry</dt>
+              <dd>Washing machine access or paid laundry service — to be confirmed.</dd>
             </div>
-          </article>
-
-          <article class="card facility-card">
-            <div class="facility-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"></path>
-              </svg>
+            <div class="facilities-row">
+              <dt>Hot Water</dt>
+              <dd>Geyser or solar hot water availability — to be confirmed.</dd>
             </div>
-            <div>
-              <h3>Daily Cleaning</h3>
-              <p>Room &amp; common area housekeeping (schedule to be confirmed).</p>
+            <div class="facilities-row">
+              <dt>Security &amp; House Rules</dt>
+              <dd>CCTV, power backup, night entry timing, and parent/visitor rules — to be confirmed with owner.</dd>
             </div>
-          </article>
-
-          <article class="card facility-card">
-            <div class="facility-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="2" width="18" height="20" rx="2"></rect>
-                <circle cx="12" cy="13" r="5"></circle>
-                <line x1="7" y1="6" x2="7.01" y2="6"></line>
-                <line x1="11" y1="6" x2="11.01" y2="6"></line>
-              </svg>
-            </div>
-            <div>
-              <h3>Laundry</h3>
-              <p>Washing machine or laundry service (ask to confirm).</p>
-            </div>
-          </article>
-
-          <article class="card facility-card">
-            <div class="facility-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-              </svg>
-            </div>
-            <div>
-              <h3>Hot Water</h3>
-              <p>Geyser or solar hot water supply (ask to confirm).</p>
-            </div>
-          </article>
-
-          <article class="card facility-card">
-            <div class="facility-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <div>
-              <h3>Security</h3>
-              <p>CCTV, power backup, entry timings &amp; visitor rules (ask to confirm).</p>
-            </div>
-          </article>
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 4: FOOD / SAMPLE WEEKLY MENU
+         SECTION 4: FOOD (7-DAY SAMPLE MENU TABLE, TO BE CONFIRMED)
          ====================================================================== -->
     <section class="section" id="food" aria-labelledby="food-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="section-title-row">
-            <h2 class="section-title" id="food-heading">Food &amp; Weekly Menu</h2>
-            <span class="sample-pill">Sample menu</span>
-          </div>
-          <p class="section-subtitle">
-            Sample menu showing everyday Maharashtrian home-style meals. Actual daily dishes, meal timings, and dietary options should be confirmed with the owner.
+        <div class="section-head-stack">
+          <h2 class="section-heading" id="food-heading">Weekly Food Menu</h2>
+          <span class="confirm-kicker">Sample menu · To be confirmed with owner</span>
+          <p class="section-note">
+            Everyday Maharashtrian meals shown as a sample only. Actual menu, meal timings, and veg/non-veg options are to be confirmed with the owner.
           </p>
         </div>
 
-        <table class="menu-table" aria-label="Sample 7-day Maharashtrian PG menu">
-          <thead>
-            <tr>
-              <th scope="col">Day</th>
-              <th scope="col">Breakfast</th>
-              <th scope="col">Lunch</th>
-              <th scope="col">Dinner</th>
+        <table class="notice-table" role="table" aria-label="Sample 7-day Maharashtrian PG menu">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Day</th>
+              <th scope="col" role="columnheader">Breakfast</th>
+              <th scope="col" role="columnheader">Lunch</th>
+              <th scope="col" role="columnheader">Dinner</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Monday</th>
-              <td data-label="Breakfast">Kanda Poha &amp; Tea</td>
-              <td data-label="Lunch">Chapati, Matki Usal, Dal, Steamed Rice</td>
-              <td data-label="Dinner">Bhakri / Chapati, Batata Bhaji, Varan-Bhat</td>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">Monday</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Breakfast</span>Kanda Poha &amp; Tea</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Lunch</span>Chapati, Matki Usal, Dal, Steamed Rice</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Dinner</span>Bhakri / Chapati, Batata Bhaji, Varan-Bhat</td>
             </tr>
-            <tr>
-              <th scope="row">Tuesday</th>
-              <td data-label="Breakfast">Upma &amp; Tea</td>
-              <td data-label="Lunch">Chapati, Masoor Amti, Cabbage Sabzi, Rice</td>
-              <td data-label="Dinner">Chapati, Chana Masala, Dal, Jeera Rice</td>
+            <tr role="row">
+              <th scope="row" role="rowheader">Tuesday</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Breakfast</span>Upma &amp; Tea</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Lunch</span>Chapati, Masoor Amti, Cabbage Sabzi, Rice</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Dinner</span>Chapati, Chana Masala, Dal, Jeera Rice</td>
             </tr>
-            <tr>
-              <th scope="row">Wednesday</th>
-              <td data-label="Breakfast">Sabudana Khichdi &amp; Curd</td>
-              <td data-label="Lunch">Chapati, Moong Dal Tadka, Bhendi Bhaji, Rice</td>
-              <td data-label="Dinner">Chapati, Bharli Vangi, Dal, Steamed Rice</td>
+            <tr role="row">
+              <th scope="row" role="rowheader">Wednesday</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Breakfast</span>Sabudana Khichdi &amp; Curd</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Lunch</span>Chapati, Moong Dal Tadka, Bhendi Bhaji, Rice</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Dinner</span>Chapati, Bharli Vangi, Dal, Steamed Rice</td>
             </tr>
-            <tr>
-              <th scope="row">Thursday</th>
-              <td data-label="Breakfast">Thalipeeth &amp; Curd</td>
-              <td data-label="Lunch">Chapati, Chawali Bhaji, Kadhi, Rice</td>
-              <td data-label="Dinner">Bhakri / Chapati, Pithla, Dal-Rice, Thecha</td>
+            <tr role="row">
+              <th scope="row" role="rowheader">Thursday</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Breakfast</span>Thalipeeth &amp; Curd</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Lunch</span>Chapati, Chawali Bhaji, Kadhi, Rice</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Dinner</span>Bhakri / Chapati, Pithla, Dal-Rice, Thecha</td>
             </tr>
-            <tr>
-              <th scope="row">Friday</th>
-              <td data-label="Breakfast">Rava Sheera &amp; Tea</td>
-              <td data-label="Lunch">Chapati, Mix Veg, Tomato Saar, Rice</td>
-              <td data-label="Dinner">Chapati, Soyabean / Rajma Curry, Dal, Rice</td>
+            <tr role="row">
+              <th scope="row" role="rowheader">Friday</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Breakfast</span>Rava Sheera &amp; Tea</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Lunch</span>Chapati, Mix Veg, Tomato Saar, Rice</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Dinner</span>Chapati, Soyabean / Rajma Curry, Dal, Rice</td>
             </tr>
-            <tr>
-              <th scope="row">Saturday</th>
-              <td data-label="Breakfast">Aloo Paratha / Poha &amp; Tea</td>
-              <td data-label="Lunch">Chapati, Flower-Batata, Moong Amti, Rice</td>
-              <td data-label="Dinner">Dal Khichdi, Kadhi, Roasted Papad</td>
+            <tr role="row">
+              <th scope="row" role="rowheader">Saturday</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Breakfast</span>Aloo Paratha / Poha &amp; Tea</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Lunch</span>Chapati, Flower-Batata, Moong Amti, Rice</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Dinner</span>Dal Khichdi, Kadhi, Roasted Papad</td>
             </tr>
-            <tr>
-              <th scope="row">Sunday</th>
-              <td data-label="Breakfast">Misal Pav / Idli Sambar</td>
-              <td data-label="Lunch">Chapati / Puri, Veg Pulao, Sweet Dish</td>
-              <td data-label="Dinner">Chapati, Simple Dal, Dry Bhaji, Rice</td>
+            <tr role="row">
+              <th scope="row" role="rowheader">Sunday</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Breakfast</span>Misal Pav / Idli Sambar</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Lunch</span>Chapati / Puri, Veg Pulao, Sweet Dish</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Dinner</span>Chapati, Simple Dal, Dry Bhaji, Rice</td>
             </tr>
           </tbody>
         </table>
@@ -1305,144 +1394,106 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 5: GALLERY PLACEHOLDERS
+         SECTION 5: GALLERY (4 LARGE REAL-PHOTO PLACEHOLDER AREAS)
          ====================================================================== -->
-    <section class="section section--alt" id="gallery" aria-labelledby="gallery-heading">
+    <section class="section" id="gallery" aria-labelledby="gallery-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="section-title-row">
-            <h2 class="section-title" id="gallery-heading">Gallery</h2>
-            <span class="sample-pill">Placeholder boxes</span>
+        <div class="section-head-split">
+          <div>
+            <h2 class="section-heading" id="gallery-heading">Room &amp; Hostel Photos</h2>
           </div>
-          <p class="section-subtitle">
-            Real photos will be added only after the owner shares them with permission. No stock photos or third-party images are used in this sample.
-          </p>
+          <div>
+            <span class="confirm-kicker">Placeholders · Waiting on owner photos</span>
+            <p class="section-note">
+              Large frames reserved for real interior and facility photographs. No stock photos or downloaded Google listing images are included.
+            </p>
+          </div>
         </div>
 
-        <div class="gallery-grid">
-          <figure class="gallery-item">
-            <div class="gallery-placeholder-box">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Placeholder box for furnished PG bedroom photo">
-                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span class="gallery-placeholder-label">Photo 1: Room Interior</span>
+        <div class="gallery-asymmetric">
+          <figure class="photo-box photo-wide photo-tall">
+            <div class="photo-box-inner">
+              <span class="stamp-tag">Placeholder 1 · Wide Frame</span>
+              <h3 class="photo-box-title">Furnished Room Interior (Beds, Study Table &amp; Cupboards)</h3>
             </div>
-            <figcaption>Placeholder — real photo of bed, cupboard, and study desk to be added by owner.</figcaption>
+            <figcaption>Real room interior photo to be provided by the owner with permission.</figcaption>
           </figure>
 
-          <figure class="gallery-item">
-            <div class="gallery-placeholder-box">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Placeholder box for Comfort PG Hostel building exterior photo">
-                <path d="M3 21h18"></path>
-                <path d="M5 21V7l7-4 7 4v14"></path>
-                <path d="M9 21v-4h6v4"></path>
-              </svg>
-              <span class="gallery-placeholder-label">Photo 2: Building Exterior</span>
+          <figure class="photo-box photo-narrow photo-tall">
+            <div class="photo-box-inner">
+              <span class="stamp-tag">Placeholder 2 · Vertical Frame</span>
+              <h3 class="photo-box-title">Dining Hall / Mess Area</h3>
             </div>
-            <figcaption>Placeholder — real photo of the building front and main entrance to be added by owner.</figcaption>
+            <figcaption>Real photo of the dining and mess space to be provided by the owner.</figcaption>
           </figure>
 
-          <figure class="gallery-item">
-            <div class="gallery-placeholder-box">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Placeholder box for hostel dining and mess area photo">
-                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-                <path d="M7 2v20"></path>
-                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"></path>
-              </svg>
-              <span class="gallery-placeholder-label">Photo 3: Dining / Mess Area</span>
+          <figure class="photo-box photo-narrow photo-short">
+            <div class="photo-box-inner">
+              <span class="stamp-tag">Placeholder 3</span>
+              <h3 class="photo-box-title">Washroom &amp; Geyser Setup</h3>
             </div>
-            <figcaption>Placeholder — real photo of the dining and mess space to be added by owner.</figcaption>
+            <figcaption>Real photo of bathroom cleanliness and hot water setup to be added by the owner.</figcaption>
           </figure>
 
-          <figure class="gallery-item">
-            <div class="gallery-placeholder-box">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Placeholder box for common area and hallway photo">
-                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                <line x1="9" y1="9" x2="15" y2="9"></line>
-                <line x1="9" y1="15" x2="15" y2="15"></line>
-              </svg>
-              <span class="gallery-placeholder-label">Photo 4: Common Area / Washroom</span>
+          <figure class="photo-box photo-wide photo-short">
+            <div class="photo-box-inner">
+              <span class="stamp-tag">Placeholder 4 · Wide Frame</span>
+              <h3 class="photo-box-title">Corridor, Two-Wheeler Parking &amp; Gate Entrance</h3>
             </div>
-            <figcaption>Placeholder — real photo of common facilities and corridors to be added by owner.</figcaption>
+            <figcaption>Real photo of hallways, parking area, and entrance security to be provided by the owner.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 6: LOCATION
+         SECTION 6: LOCATION & HOURS
          ====================================================================== -->
     <section class="section" id="location" aria-labelledby="location-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="section-title-row">
-            <h2 class="section-title" id="location-heading">Location &amp; Hours</h2>
+        <div class="section-head-split">
+          <div>
+            <h2 class="section-heading" id="location-heading">Location &amp; Visiting Hours</h2>
           </div>
-          <p class="section-subtitle">
-            Details taken from the public map listing for Comfort PG Hostel.
-          </p>
+          <div>
+            <p class="section-note">
+              Facts listed below come from the public map listing for Comfort PG Hostel.
+            </p>
+          </div>
         </div>
 
-        <div class="card location-card">
-          <div class="location-details">
-            <div class="location-row">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div>
-                <span class="location-label">Address</span>
-                <span class="location-value">DY Patil University Rd, Lohgaon, Pune 411047</span>
-              </div>
+        <div class="location-layout">
+          <dl class="location-dl">
+            <div class="location-dl-row">
+              <dt>Address</dt>
+              <dd>DY Patil University Rd, Lohgaon, Pune 411047</dd>
             </div>
-
-            <div class="location-row">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-              </svg>
-              <div>
-                <span class="location-label">Distance from ADYPU</span>
-                <span class="location-value">About 900 m in a straight line from the university map pin</span>
-              </div>
+            <div class="location-dl-row">
+              <dt>Distance</dt>
+              <dd>About 900 m in a straight line from the ADYPU university map pin</dd>
             </div>
-
-            <div class="location-row">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <div>
-                <span class="location-label">Listed Hours</span>
-                <span class="location-value">10 AM to 9 PM, all days</span>
-              </div>
+            <div class="location-dl-row">
+              <dt>Listed Hours</dt>
+              <dd>10 AM to 9 PM, all days</dd>
             </div>
-
-            <div class="location-row">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              <div>
-                <span class="location-label">Phone (Parents &amp; Students)</span>
-                <span class="location-value">
-                  <a class="location-phone-link" href="tel:+917499194413">+91 74991 94413</a>
-                </span>
-              </div>
+            <div class="location-dl-row">
+              <dt>Phone</dt>
+              <dd><a class="location-phone" href="tel:+917499194413">+91 74991 94413</a></dd>
             </div>
-          </div>
+          </dl>
 
-          <div class="map-cta-box">
-            <h3>Visit or Check Route</h3>
-            <p>Open the Google Maps search listing for Comfort PG Hostel in Lohgaon to view exact road directions from your location.</p>
+          <div class="directions-box dark-surface">
+            <h3>Find Comfort PG Hostel</h3>
+            <p>
+              Search Google Maps for Comfort PG Hostel Lohgaon to view road routes from ADYPU or Pune Airport Road.
+            </p>
             <a
-              class="btn btn-primary"
+              class="btn btn-accent"
               href="https://www.google.com/maps/search/?api=1&query=Comfort%20PG%20Hostel%20Lohgaon"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Get directions
+              Get directions<span class="sr-only"> (opens Google Maps in a new tab)</span>
             </a>
           </div>
         </div>
@@ -1452,50 +1503,66 @@
     <!-- ======================================================================
          SECTION 7: ENQUIRY FORM (OPENS PRE-FILLED WHATSAPP MESSAGE)
          ====================================================================== -->
-    <section class="section section--alt" id="enquiry" aria-labelledby="enquiry-heading">
+    <section class="section" id="enquiry" aria-labelledby="enquiry-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="section-title-row">
-            <h2 class="section-title" id="enquiry-heading">Send an Enquiry</h2>
+        <div class="section-head-split">
+          <div>
+            <h2 class="section-heading" id="enquiry-heading">Enquiry via WhatsApp</h2>
           </div>
-          <p class="section-subtitle">
-            Fill in your name, move-in month, and preferred room type to open a pre-filled WhatsApp message to the owner.
-          </p>
+          <div>
+            <p class="section-note">
+              Enter your name, move-in month, and preferred sharing type. Nothing is sent until you tap Send inside WhatsApp.
+            </p>
+          </div>
         </div>
 
-        <div class="enquiry-layout">
-          <div class="card">
-            <form id="enquiry-form" novalidate>
-              <div class="form-grid">
-                <div class="field-group field-full">
+        <div class="enquiry-grid">
+          <aside class="enquiry-notes" aria-label="Details to verify with owner">
+            <h3>Confirm Before Visiting</h3>
+            <ul>
+              <li>Monthly rent, security deposit, and notice period</li>
+              <li>Boys, girls, or separate wing availability</li>
+              <li>Meals included, mess timings, and weekly menu</li>
+              <li>Wi-Fi, laundry, hot water, power backup &amp; CCTV</li>
+              <li>Gate entry timing and parent/visitor policy</li>
+            </ul>
+            <p>
+              Prefer a phone call? Dial <a class="location-phone" href="tel:+917499194413">+91 74991 94413</a> (10 AM to 9 PM, all days).
+            </p>
+          </aside>
+
+          <div class="enquiry-form-box">
+            <form id="enquiry-form">
+              <div class="form-fields">
+                <div class="field field-full">
                   <label for="guest-name">Your Name <span aria-hidden="true">*</span></label>
                   <input
                     id="guest-name"
                     name="name"
                     type="text"
+                    maxlength="80"
                     autocomplete="name"
                     placeholder="e.g. Aarav Kulkarni"
                     required
                     aria-describedby="name-error"
                   >
-                  <p class="field-error" id="name-error" role="alert" aria-live="polite"></p>
+                  <p class="field-error" id="name-error" role="alert"></p>
                 </div>
 
-                <div class="field-group">
+                <div class="field">
                   <label for="move-in-month">Move-in Month</label>
                   <select id="move-in-month" name="moveInMonth">
+                    <option value="Flexible / Not decided">Flexible / Not decided</option>
                     <option value="January 2027">January 2027</option>
                     <option value="February 2027">February 2027</option>
                     <option value="March 2027">March 2027</option>
                     <option value="April 2027">April 2027</option>
                     <option value="May 2027">May 2027</option>
                     <option value="June 2027">June 2027</option>
-                    <option value="July 2027">July 2027</option>
-                    <option value="Flexible / Not decided">Flexible / Not decided</option>
                   </select>
                 </div>
 
-                <div class="field-group">
+                <div class="field">
                   <label for="room-type">Room Type</label>
                   <select id="room-type" name="roomType">
                     <option value="Single Sharing">Single Sharing</option>
@@ -1505,47 +1572,53 @@
                   </select>
                 </div>
 
-                <div class="field-group field-full">
-                  <button type="submit" class="btn btn-primary" id="submit-enquiry">
+                <div class="field field-full">
+                  <button type="submit" class="btn btn-accent" id="submit-enquiry">
                     Open WhatsApp Enquiry
                   </button>
-                  <p class="form-helper">
-                    Opens WhatsApp with your message ready to review — nothing is sent until you tap Send inside WhatsApp.
+                  <p class="form-hint">
+                    Prepares a pre-filled message to +91 74991 94413 so you can review before sending.
                   </p>
                 </div>
               </div>
             </form>
 
-            <!-- Shown after valid submit so the user can review the exact message or tap directly if popups are blocked -->
+            <noscript>
+              <div class="noscript-note">
+                <p>
+                  JavaScript is off in your browser, so the quick-fill enquiry form is hidden. You can contact Comfort PG Hostel directly:
+                </p>
+                <div class="noscript-actions">
+                  <a
+                    class="btn btn-accent"
+                    href="https://wa.me/917499194413?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20rooms%20at%20Comfort%20PG%20Hostel%20near%20ADYPU."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <a class="btn btn-ink-outline" href="tel:+917499194413">Call +91 74991 94413</a>
+                </div>
+              </div>
+            </noscript>
+
+            <!-- Always mounted in the DOM so screen readers reliably announce status changes -->
+            <div class="sr-only" id="enquiry-live" role="status" aria-live="polite"></div>
+
             <div class="enquiry-preview" id="enquiry-preview" hidden>
-              <h3>WhatsApp Message Ready</h3>
+              <h3>WhatsApp Message Prepared</h3>
               <p id="enquiry-message-text"></p>
               <a
                 id="enquiry-whatsapp-link"
-                class="btn btn-secondary-green"
+                class="btn btn-ink-outline"
                 href="https://wa.me/917499194413"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open in WhatsApp
+                Open in WhatsApp<span class="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
           </div>
-
-          <aside class="card enquiry-side-card" aria-label="Details to confirm with the PG owner">
-            <h3>What to Confirm on Call or WhatsApp</h3>
-            <ul class="enquiry-checklist">
-              <li>Monthly rent, security deposit, and notice period</li>
-              <li>Whether PG is for boys, girls, or separate wings</li>
-              <li>Meal timings, menu, and tiffin / mess charges</li>
-              <li>Wi-Fi, laundry, hot water, power backup &amp; CCTV</li>
-              <li>Entry timings and parent / visitor rules</li>
-            </ul>
-            <div class="enquiry-direct-box">
-              <p><strong>Direct Phone:</strong> <a class="location-phone-link" href="tel:+917499194413">+91 74991 94413</a></p>
-              <p><strong>Listed Hours:</strong> 10 AM to 9 PM, all days</p>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
@@ -1555,36 +1628,28 @@
        SECTION 8: FOOTER
        ======================================================================== -->
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer-inner">
       <p>Concept sample by Vibhor Yadav. Not the official website.</p>
-      <p class="footer-sub">Comfort PG Hostel · DY Patil University Rd, Lohgaon, Pune 411047 · +91 74991 94413</p>
+      <p class="footer-meta">Comfort PG Hostel · DY Patil University Rd, Lohgaon, Pune 411047 · +91 74991 94413</p>
     </div>
   </footer>
 
   <!-- Sticky bottom action bar for phones (< 768px) -->
   <div class="sticky-bar" role="region" aria-label="Quick contact actions">
-    <a class="btn btn-secondary-green" href="tel:+917499194413">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-      </svg>
-      Call
-    </a>
+    <a class="btn btn-ink-outline" href="tel:+917499194413">Call</a>
     <a
-      class="btn btn-primary"
+      class="btn btn-accent"
       href="https://wa.me/917499194413?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20rooms%20at%20Comfort%20PG%20Hostel%20near%20ADYPU."
       target="_blank"
       rel="noopener noreferrer"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-      </svg>
-      WhatsApp
+      WhatsApp<span class="sr-only"> (opens in a new tab)</span>
     </a>
   </div>
 
   <script>
     /* ========================================================================
-       SIMPLE VANILLA JAVASCRIPT FOR ENQUIRY FORM & ROOM SELECTION
+       VANILLA JAVASCRIPT: ROOM SELECTION, MONTH OPTIONS & WHATSAPP ENQUIRY
        ======================================================================== */
     (function () {
       var WHATSAPP_NUMBER = "917499194413";
@@ -1595,10 +1660,16 @@
       var monthSelect = document.getElementById("move-in-month");
       var roomSelect = document.getElementById("room-type");
       var previewBox = document.getElementById("enquiry-preview");
+      var previewLive = document.getElementById("enquiry-live");
       var previewText = document.getElementById("enquiry-message-text");
       var previewLink = document.getElementById("enquiry-whatsapp-link");
 
-      // Keep the Move-in Month dropdown up to date from the current month onward
+      // Enable custom validation via JS while keeping native validation as fallback
+      if (form) {
+        form.setAttribute("novalidate", "");
+      }
+
+      // Populate upcoming 8 months starting from the current month
       function populateUpcomingMonths() {
         if (!monthSelect) return;
 
@@ -1623,13 +1694,27 @@
         flexibleOption.textContent = "Flexible / Not decided";
         fragment.appendChild(flexibleOption);
 
-        monthSelect.innerHTML = "";
-        monthSelect.appendChild(fragment);
+        monthSelect.replaceChildren(fragment);
       }
 
       populateUpcomingMonths();
 
-      // Clicking "Enquire for Single/Double/Triple" selects that room and scrolls to the form
+      function hidePreview() {
+        if (previewBox) {
+          previewBox.hidden = true;
+        }
+        if (previewLive) {
+          previewLive.textContent = "";
+        }
+      }
+
+      function scrollBehaviour() {
+        return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth";
+      }
+
+      // Clicking "Select Single/Double/Triple" in the Rent table fills Room Type and jumps to Enquiry
       var roomButtons = document.querySelectorAll(".js-select-room");
       roomButtons.forEach(function (button) {
         button.addEventListener("click", function () {
@@ -1637,9 +1722,11 @@
           if (selectedRoom && roomSelect) {
             roomSelect.value = selectedRoom;
           }
+          hidePreview();
+
           var enquirySection = document.getElementById("enquiry");
           if (enquirySection) {
-            enquirySection.scrollIntoView({ behavior: "smooth" });
+            enquirySection.scrollIntoView({ behavior: scrollBehaviour() });
           }
           if (nameInput) {
             nameInput.focus({ preventScroll: true });
@@ -1647,9 +1734,10 @@
         });
       });
 
-      // Clear the validation error as soon as the visitor types a valid name
+      // Clear stale preview or validation error whenever form inputs change
       if (nameInput) {
         nameInput.addEventListener("input", function () {
+          hidePreview();
           if (nameInput.value.trim().length > 0) {
             nameError.textContent = "";
             nameInput.removeAttribute("aria-invalid");
@@ -1657,26 +1745,34 @@
         });
       }
 
-      // Validate Name, build URL-encoded WhatsApp message, and open wa.me
+      if (monthSelect) {
+        monthSelect.addEventListener("change", hidePreview);
+      }
+
+      if (roomSelect) {
+        roomSelect.addEventListener("change", hidePreview);
+      }
+
       if (form) {
         form.addEventListener("submit", function (event) {
           event.preventDefault();
 
-          var guestName = nameInput ? nameInput.value.trim() : "";
+          var guestName = nameInput
+            ? nameInput.value.trim().replace(/\s+/g, " ").slice(0, 80)
+            : "";
+
           if (!guestName) {
             nameError.textContent = "Please enter your name before opening WhatsApp.";
             nameInput.setAttribute("aria-invalid", "true");
             nameInput.focus();
-            if (previewBox) {
-              previewBox.hidden = true;
-            }
+            hidePreview();
             return;
           }
 
           nameError.textContent = "";
           nameInput.removeAttribute("aria-invalid");
 
-          var moveInMonth = monthSelect ? monthSelect.value : "Flexible";
+          var moveInMonth = monthSelect ? monthSelect.value : "Flexible / Not decided";
           var roomType = roomSelect ? roomSelect.value : "Double Sharing";
 
           var message =
@@ -1692,6 +1788,11 @@
             previewText.textContent = message;
             previewLink.href = whatsappUrl;
             previewBox.hidden = false;
+            previewBox.scrollIntoView({ behavior: scrollBehaviour(), block: "nearest" });
+          }
+
+          if (previewLive) {
+            previewLive.textContent = "WhatsApp enquiry message prepared. Use Open in WhatsApp if a new tab did not open.";
           }
 
           window.open(whatsappUrl, "_blank", "noopener,noreferrer");
